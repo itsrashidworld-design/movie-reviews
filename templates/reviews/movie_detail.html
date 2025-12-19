@@ -1,0 +1,30 @@
+{% extends 'reviews/base.html' %}
+{% block content %}
+  <h2>{{ movie.title }}</h2>
+  <form method="post" action="{% url 'delete_movie' movie.pk %}" style="display:inline">
+    {% csrf_token %}
+    <button type="submit" onclick="return confirm('Delete this movie and all its reviews?')">Delete Movie</button>
+  </form>
+  <p>{{ movie.description|linebreaksbr }}</p>
+  <h3>Reviews</h3>
+  {% for review in movie.reviews.all %}
+    <div class="review">
+      <strong>{{ review.author }}</strong> — Rating: {{ review.rating }}
+      <p>{{ review.comment|linebreaksbr }}</p>
+      <small>{{ review.created_at }}</small>
+      <form method="post" action="{% url 'delete_review' review.pk %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit" onclick="return confirm('Delete this review?')">Delete</button>
+      </form>
+    </div>
+  {% empty %}
+    <p>No reviews yet. Be the first to review.</p>
+  {% endfor %}
+
+  <h3>Leave a review</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Review</button>
+  </form>
+{% endblock %}

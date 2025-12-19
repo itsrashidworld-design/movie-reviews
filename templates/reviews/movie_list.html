@@ -1,0 +1,22 @@
+{% extends 'reviews/base.html' %}
+{% block content %}
+  <h2>Movies</h2>
+  <p><a href="{% url 'add_movie' %}">Add a movie</a></p>
+  {% for movie in movies %}
+    <div class="movie">
+      <h3><a href="{% url 'movie_detail' movie.pk %}">{{ movie.title }}</a></h3>
+      <p>{{ movie.description|linebreaksbr }}</p>
+      {% if movie.release_date %}<small>Released: {{ movie.release_date }}</small>{% endif %}
+    </div>
+  {% empty %}
+    <p>No movies yet. Add some via the admin.</p>
+  {% endfor %}
+{% endblock %}
+
+<a href="{% url 'delete_movie' movie.id %}">Delete</a>
+{% for movie in movies %}
+  <p>
+    {{ movie.title }}
+    <a href="{% url 'delete_movie' movie.id %}">Delete</a>
+  </p>
+{% endfor %}
